@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fadmin\u002Flive\u002F[showtimeId]","\u002Fcinemas\u002F[cinemaId]","\u002Fcinemas\u002F[cinemaId]\u002Fmovies\u002F[movieId]","\u002Fmovies\u002F[tmdbId]","\u002Fmovies\u002F[tmdbId]\u002Ftrailer","\u002Fshowtimes\u002F[showtimeId]\u002Fseats","\u002Ftickets\u002F[reference]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

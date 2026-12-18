@@ -1,0 +1,34 @@
+2:"$Sreact.fragment"
+3:"/cinema360-demo/_next/static/chunks/1ua2kfq9s-me6.js"
+4:"/cinema360-demo/_next/static/chunks/2tb64vf6ahsvr.js"
+5:"/cinema360-demo/_next/static/chunks/1sdsd2511ginr.js"
+6:"/cinema360-demo/_next/static/chunks/41h5appbyhe3-.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+f:"$Sreact.view_transition"
+10:"/cinema360-demo/_next/static/chunks/12nxwn1u2d337.js"
+11:"/cinema360-demo/_next/static/chunks/3_ag73bks_40_.js"
+12:I[40025,["$3","$4","$5","$6","$10","$11"],"BookingHistory"]
+13:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$3","$4","$5","$6"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$3","$4","$5","$6"],"$19"]
+1b:I[27201,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$f",null,{"enter":{"nav-forward":"nav-forward","nav-back":"nav-back","screen-switch":"screen-switch","default":"none"},"exit":{"nav-forward":"nav-forward","nav-back":"nav-back","screen-switch":"screen-switch","default":"none"},"default":"none","children":["$","div",null,{"className":"flex flex-1 flex-col","children":[["$","div",null,{"className":"mb-6 mt-8 animate-[fade-in_500ms_ease-out] sm:mt-10","children":[["$","p",null,{"className":"mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent","children":[["$","span",null,{"className":"h-px w-6 bg-accent/60","aria-hidden":true}],"Account"]}],["$","h1",null,{"className":"font-display text-3xl font-bold tracking-tight sm:text-5xl","children":"My bookings"}],["$","div",null,{"className":"mt-2 text-muted","children":"Demo bookings are stored in this browser only."}]]}],["$","$L12",null,{}]]}]}],[["$","script","script-0",{"src":"/cinema360-demo/_next/static/chunks/12nxwn1u2d337.js","async":true}],["$","script","script-1",{"src":"/cinema360-demo/_next/static/chunks/3_ag73bks_40_.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$b"}}]]
+c:[["children",{"s":"bookings","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@d","v":"$a","s":"$b"},"c":"$Qe"}]]
+1:[["children",{"s":"me","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07070a"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"My bookings · BRcinema360"}],["$","meta","1",{"name":"description","content":"Explore the auditorium in 3D, preview the view from your seat, and book cinema tickets online."}],["$","link","2",{"rel":"icon","href":"/cinema360-demo/icon.png?icon.2nw2a2uq0c_xt.png","sizes":"256x256","type":"image/png"}],["$","link","3",{"rel":"apple-touch-icon","href":"/cinema360-demo/apple-icon.png?apple-icon.2n3misn-82ieg.png","sizes":"180x180","type":"image/png"}],["$","$L1b","4",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$b"}},"a":"$@1d","u":"$@1e","b":"q1b_oA0wrKKEMmFTrgt-W"}
+15:null
+1e:true
+b:300
+b:C
+1d:0
+d:"$undefined"
+9:"$undefined"
+1c:"$undefined"
+16:"$undefined"

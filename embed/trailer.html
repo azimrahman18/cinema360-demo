@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BRcinema360 trailer screen</title>
+<!--
+  Phase 14: the trailer player that Unreal's in-game browser (CEF) shows on the auditorium screen. It is not a page for
+  customers. It uses the official YouTube IFrame Player API (the embedded player, unmodified and visible) and keeps the
+  video at 16:9, letterboxed inside the screen's aspect ratio, so the picture is never stretched.
+  Unreal controls it with window.c360Trailer.* and reads its state from console lines "C360TRAILER {json}".
+  Query: v=<YouTube id> (required), muted=0|1, t=<start seconds>.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #frame { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* The largest 16:9 box that fits: letterbox or pillarbox, never stretch */
+  #box { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
+  #player, #box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* Unreal clicks the page once (user activation, so sound is allowed); this layer keeps that click off the player */
+  #tap { position: absolute; inset: 0; z-index: 5; background: transparent; }
+  #msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: #d8d8e0;
+         font: 600 4vh/1.3 system-ui, sans-serif; text-align: center; padding: 8vh; z-index: 2; }
+  /* 2026-12-02 (owner): the end card on the cinema screen. It also covers YouTube's end screen of other videos. */
+  #msg.end { background: radial-gradient(ellipse at 50% 40%, #2a2110 0%, #000 70%); flex-direction: column; gap: 2vh; }
+  #msg.end .t { font: 700 9vh/1.1 system-ui, sans-serif; color: #f5c868; letter-spacing: .02em; }
+  #msg.end .s { font: 500 4vh/1.3 system-ui, sans-serif; color: #d8d8e0; }
+  #msg.end .b { font: 800 3vh/1 system-ui, sans-serif; color: #e8b44c; letter-spacing: .3em; margin-top: 2vh; }
+</style>
+</head>
+<body>
+<div id="frame"><div id="box"><div id="player"></div><div id="msg"></div></div></div>
+<div id="tap"></div>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var videoId = q.get('v') || '';
+  var wantMuted = q.get('muted') === '1';
+  var activated = false;
+  var start = Math.max(0, Math.floor(Number(q.get('t')) || 0));
+  var player = null;
+  var last = { state: 'loading' };
+  // Starts muted: muted autoplay is always allowed. Sound comes on once the page has a user activation (Unreal's click).
+  var muted = true;
+  var timer = 0;
+  var autoplayCheck = 0;
+
+  function applyAudio() {
+    if (!player || !player.mute) return;
+    if (wantMuted) { player.mute(); muted = true; }
+    else if (activated) { player.unMute(); player.setVolume(100); muted = false; }
+  }
+
+  function emit(state, extra) {
+    var s = { state: state, videoId: videoId, muted: muted, activated: activated };
+    try {
+      if (player && player.getCurrentTime) {
+        s.currentTime = Math.max(0, Number(player.getCurrentTime()) || 0);
+        s.duration = Math.max(0, Number(player.getDuration()) || 0);
+      }
+    } catch (e) { /* player not ready */ }
+    if (extra) for (var k in extra) s[k] = extra[k];
+    last = s;
+    console.log('C360TRAILER ' + JSON.stringify(s));
+  }
+  function showMessage(text) {
+    var m = document.getElementById('msg');
+    m.className = '';
+    m.textContent = text;
+    m.style.display = 'flex';
+  }
+  function showEnded() {
+    var m = document.getElementById('msg');
+    m.className = 'end';
+    m.innerHTML = '<div class="t">Trailer ended</div><div class="s">Replay it, or choose your seats on the website</div><div class="b">BRcinema360</div>';
+    m.style.display = 'flex';
+  }
+  function hideEnded() {
+    var m = document.getElementById('msg');
+    if (m.className === 'end') { m.style.display = 'none'; m.className = ''; m.textContent = ''; }
+  }
+
+  if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+    showMessage('Trailer not available');
+    emit('error', { code: 'BAD_VIDEO_ID', message: 'The trailer id is not valid.' });
+    return;
+  }
+  emit('loading');
+
+  var ERRORS = {
+    2: ['BAD_VIDEO_ID', 'The trailer id is not valid.'],
+    5: ['PLAYER_ERROR', 'The trailer could not be played.'],
+    100: ['NOT_FOUND', 'This trailer was removed or made private.'],
+    101: ['EMBED_BLOCKED', 'The owner of this trailer does not allow it to be played outside YouTube.'],
+    150: ['EMBED_BLOCKED', 'The owner of this trailer does not allow it to be played outside YouTube.'],
+    153: ['PLAYER_CONFIG', 'The YouTube player could not start here.']
+  };
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('player', {
+      videoId: videoId,
+      host: 'https://www.youtube.com',
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, start: start, origin: location.origin, mute: 1 },
+      events: {
+        onReady: function () {
+          player.mute();
+          player.playVideo();
+          // No activation after 8 s: say the trailer runs without sound
+          autoplayCheck = setTimeout(function () {
+            if (!activated && !wantMuted) emit(last.state, { code: 'AUTOPLAY_MUTED', message: 'Playing muted: sound needs a click.' });
+          }, 8000);
+        },
+        onStateChange: function (e) {
+          var S = YT.PlayerState;
+          if (e.data === S.PLAYING) { hideEnded(); applyAudio(); emit('playing'); }
+          else if (e.data === S.PAUSED) emit('paused');
+          else if (e.data === S.BUFFERING) emit('buffering');
+          else if (e.data === S.ENDED) { showEnded(); emit('ended'); }
+        },
+        onError: function (e) {
+          var err = ERRORS[e.data] || ['PLAYER_ERROR', 'The trailer could not be played.'];
+          showMessage('Trailer unavailable');
+          emit('error', { code: err[0], message: err[1] });
+        }
+      }
+    });
+    // Progress while playing (the website shows the time)
+    timer = setInterval(function () { if (last.state === 'playing') emit('playing'); }, 1000);
+  };
+
+  window.c360Trailer = {
+    pause: function () { if (player && player.pauseVideo) player.pauseVideo(); },
+    resume: function () { if (player && player.playVideo) player.playVideo(); },
+    mute: function () { wantMuted = true; applyAudio(); emit(last.state); },
+    unmute: function () { wantMuted = false; applyAudio(); emit(last.state); },
+    restart: function () { hideEnded(); if (player && player.seekTo) { player.seekTo(0, true); player.playVideo(); } },
+    stop: function () { clearInterval(timer); if (player && player.stopVideo) player.stopVideo(); emit('idle'); },
+    state: function () { return last; }
+  };
+
+  document.getElementById('tap').addEventListener('pointerdown', function () {
+    if (activated) return;
+    activated = true;
+    clearTimeout(autoplayCheck);
+    applyAudio();
+    emit(last.state);
+  });
+
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = function () {
+    showMessage('Trailer unavailable');
+    emit('error', { code: 'NETWORK', message: 'YouTube could not be reached.' });
+  };
+  document.head.appendChild(tag);
+})();
+</script>
+</body>
+</html>
