@@ -4,4 +4,4 @@
 :HL["/cinema360-demo/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"contact","h":64,"c":"$Q2"}]]
-0:{"b":"DXm2EdQQj8Rsf6buWZKxW","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"TUD0gJW5mitcpCdl2FDKv","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
