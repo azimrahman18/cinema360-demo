@@ -6,4 +6,4 @@
 3:[["children",{"s":"seats","h":96,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"showtimeId","t":"d","k":"screen-1_train_20261223_1415","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"showtimes","h":64,"c":"$Q2"}]]
-0:{"b":"q1b_oA0wrKKEMmFTrgt-W","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"u299bMwWSdMtaFzNMXI92","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
