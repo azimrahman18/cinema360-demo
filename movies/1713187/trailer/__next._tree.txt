@@ -1,5 +1,5 @@
 :HL["/cinema360-demo/_next/static/chunks/1ixom9aiv9548.css","style"]
-:HL["/cinema360-demo/_next/static/chunks/1ty503oibqdh2.css","style"]
+:HL["/cinema360-demo/_next/static/chunks/3j5zp4xl8ljs-.css","style"]
 :HL["/cinema360-demo/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cinema360-demo/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cinema360-demo/tmdb-logo.svg","image"]
@@ -7,4 +7,4 @@
 3:[["children",{"s":"trailer","h":96,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"tmdbId","t":"d","k":"1713187","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"movies","h":64,"c":"$Q2"}]]
-0:{"b":"_FSQoYM95jQQ854gEWqjo","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"LDV6HxUagG-M1hWI1Vsua","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
