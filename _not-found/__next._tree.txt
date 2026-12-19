@@ -2,4 +2,4 @@
 :HL["/cinema360-demo/_next/static/chunks/1ty503oibqdh2.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"Kgkcl91q3ZWoJOWfLjjdx","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"z_XIoNdGuboilnQroEYja","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
