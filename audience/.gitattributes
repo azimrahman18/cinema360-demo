@@ -1,0 +1,4 @@
+# Small web models (24 MB in all): plain files, so the daily demo build does not use up Git LFS bandwidth
+*.glb -filter -diff -merge -text
+*.ktx2 -filter -diff -merge -text
+*.wasm -filter -diff -merge -text

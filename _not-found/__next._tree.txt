@@ -1,5 +1,5 @@
 :HL["/cinema360-demo/_next/static/chunks/1ixom9aiv9548.css","style"]
-:HL["/cinema360-demo/_next/static/chunks/3f9uroa6hl43t.css","style"]
+:HL["/cinema360-demo/_next/static/chunks/1oui8_rt458kj.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"LGsfHHrpTDwrgDUno7UsY","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"oLfYQvSBdZF4zBMy_p1Ie","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
