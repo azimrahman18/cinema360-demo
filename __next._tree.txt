@@ -4,4 +4,4 @@
 :HL["/cinema360-demo/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cinema360-demo/tmdb-logo.svg","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"NSSt6_jHGy6Ip1Y16Sbk2","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"KcLjUJFMlzAcf7Fo-bf6x","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

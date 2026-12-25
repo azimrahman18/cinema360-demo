@@ -6,4 +6,4 @@
 3:[["children",{"s":"seats","h":96,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"showtimeId","t":"d","k":"screen-2_arivu_20261231_1445","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"showtimes","h":64,"c":"$Q2"}]]
-0:{"b":"NSSt6_jHGy6Ip1Y16Sbk2","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"KcLjUJFMlzAcf7Fo-bf6x","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
