@@ -5,4 +5,4 @@
 :HL["/cinema360-demo/brand/brcinema360-navbar.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":64,"c":"$Q2"}]]
-0:{"b":"IZ_-eWbBP6Y3MGnHd-ja8","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"VL7iuedffwNehWqQpxYgp","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
